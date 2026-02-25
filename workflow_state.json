@@ -1,0 +1,47 @@
+{
+  "app_name": "StockPulse Morning Stock Analysis",
+  "agents": {
+    "market_research_agent": {
+      "agent_id": "699f2524d1734e0da92b1742",
+      "name": "Market Research Agent",
+      "type": "sub-agent",
+      "provider": "perplexity",
+      "model": "sonar-pro",
+      "response_schema_file": "response_schemas/market_research_agent_response.json"
+    },
+    "email_delivery_agent": {
+      "agent_id": "699f2535adc369c74231170a",
+      "name": "Email Delivery Agent",
+      "type": "sub-agent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "tools": ["GMAIL_SEND_EMAIL"],
+      "response_schema_file": "response_schemas/email_delivery_agent_response.json"
+    },
+    "stock_analysis_manager": {
+      "agent_id": "699f2544f13aaac966413c8f",
+      "name": "Stock Analysis Manager",
+      "type": "manager",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "managed_agents": [
+        "699f2524d1734e0da92b1742",
+        "699f2535adc369c74231170a"
+      ],
+      "response_schema_file": "response_schemas/stock_analysis_manager_response.json"
+    }
+  },
+  "primary_agent_id": "699f2544f13aaac966413c8f",
+  "schedules": {
+    "morning_briefing": {
+      "schedule_id": "699f254a399dfadeac398de5",
+      "agent_id": "699f2544f13aaac966413c8f",
+      "cron_expression": "0 8 * * *",
+      "timezone": "America/New_York",
+      "message": "Run the complete morning stock analysis pipeline. Analyze the watchlist stocks and send the briefing email to the configured recipient.",
+      "is_active": false,
+      "max_retries": 2,
+      "retry_delay": 300
+    }
+  }
+}

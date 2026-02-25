@@ -1,0 +1,24 @@
+{
+  "agent_name": "Email Delivery Agent",
+  "agent_id": "699f2535adc369c74231170a",
+  "description": "Formats the aggregated analysis into a concise bullet-point email summary and sends it to the user's configured email address via Gmail",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "delivery_status": "string",
+    "recipient_email": "string",
+    "subject_line": "string",
+    "summary": "string",
+    "stocks_covered": ["string"],
+    "key_alerts": ["string"]
+  },
+  "example_response": {
+    "delivery_status": "sent",
+    "recipient_email": "user@example.com",
+    "subject_line": "StockPulse Morning Briefing \u2014 Feb 25, 2026",
+    "summary": "All 5 watchlist stocks analyzed. 2 bullish signals, 1 overbought warning.",
+    "stocks_covered": ["AAPL", "MSFT", "GOOGL", "TSLA", "AMZN"],
+    "key_alerts": ["TSLA RSI at 74 - approaching overbought", "AAPL golden cross detected"]
+  }
+}

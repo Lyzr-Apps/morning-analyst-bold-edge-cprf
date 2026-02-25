@@ -1,0 +1,64 @@
+{
+  "agent_name": "Market Research Agent",
+  "agent_id": "699f2524d1734e0da92b1742",
+  "description": "Fetches real-time stock prices, technical indicators (RSI, MACD, moving averages, volume), sector performance, index movements, and relevant market news for each ticker in the watchlist",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "stocks": [
+      {
+        "ticker": "string",
+        "company_name": "string",
+        "current_price": "string",
+        "daily_change": "string",
+        "daily_change_percent": "string",
+        "rsi": "string",
+        "rsi_signal": "string",
+        "macd": "string",
+        "macd_signal": "string",
+        "moving_avg_50": "string",
+        "moving_avg_200": "string",
+        "volume_trend": "string",
+        "technical_summary": "string",
+        "news_headlines": ["string"]
+      }
+    ],
+    "market_overview": {
+      "sp500": "string",
+      "nasdaq": "string",
+      "dow": "string",
+      "market_sentiment": "string",
+      "key_sectors": ["string"]
+    },
+    "analysis_timestamp": "string"
+  },
+  "example_response": {
+    "stocks": [
+      {
+        "ticker": "AAPL",
+        "company_name": "Apple Inc.",
+        "current_price": "$182.50",
+        "daily_change": "+$2.30",
+        "daily_change_percent": "+1.28%",
+        "rsi": "58.4",
+        "rsi_signal": "Neutral",
+        "macd": "1.25",
+        "macd_signal": "Bullish crossover",
+        "moving_avg_50": "$178.20",
+        "moving_avg_200": "$170.50",
+        "volume_trend": "Above average (1.2x)",
+        "technical_summary": "Bullish trend with price above both MAs, neutral RSI",
+        "news_headlines": ["Apple announces new AI features for iPhone"]
+      }
+    ],
+    "market_overview": {
+      "sp500": "+0.45% (5,234.18)",
+      "nasdaq": "+0.72% (16,420.50)",
+      "dow": "+0.25% (39,150.30)",
+      "market_sentiment": "Cautiously bullish",
+      "key_sectors": ["Technology +1.2%", "Healthcare -0.3%"]
+    },
+    "analysis_timestamp": "2026-02-25T08:00:00-05:00"
+  }
+}
